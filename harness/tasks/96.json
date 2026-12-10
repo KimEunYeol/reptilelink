@@ -1,0 +1,36 @@
+{
+  "issue": 96,
+  "issueUrl": "https://github.com/KimEunYeol/reptilelink/issues/96",
+  "branch": "codex/docs/96-operations-audit-20261111",
+  "baseSha": "2e26a87d8f313249356fbfd42699c16f0574aa8e",
+  "scope": "사용자가 공개 게시를 명시 승인한 2026-11-11 운영감사 문서 원문을 보존하고, 형상관리·문서 전용 검증 결과만 기록한다. 운영 상태 재점검·인프라·코드·정책·데이터·배포는 변경하지 않는다.",
+  "acceptance": [
+    "OPERATIONS-AUDIT-2026-11-11.md의 SHA-256이 원본 2a8b9d1cb23da00779527e5ef1300cb8ee833617d9fdf7349a9f01adc5d34558과 일치한다.",
+    "게시 범위는 운영감사 문서, 이 작업 기록, docs/05 진행 기록뿐이며 .local 증거·키·사용자 자료는 제외한다.",
+    "2026-11-11 관측과 최신 미검증 범위의 구분을 보존하며 운영 로그인·DB·백업·복구·배포를 새로 검증했다고 주장하지 않는다.",
+    "최신 main 기반 이슈 브랜치에서 harness:check, docs-only verify, staged diff 검사를 통과하고 main 대상 PR로 게시한다."
+  ],
+  "plan": [
+    "원본문서와 Git 상태·저장소 지침·원격 최신 main 및 공개 게시 승인 범위를 확인한다.",
+    "감사 문서 원문을 보존하고 비밀값 패턴·개인정보·게시 파일 목록을 검토한다.",
+    "문서 전용 harness 검증과 staged diff 검사를 실행하고 docs/05에 실제 결과·미검증 범위를 기록한다.",
+    "검증된 로컬 커밋을 일반 푸시하고 정확한 head·base·파일·이슈 링크를 확인한 PR로 인계한다."
+  ],
+  "status": "verified",
+  "design": {
+    "applicable": false,
+    "reason": "날짜가 있는 운영 점검 문서와 형상관리 기록만 추가하며 UI·런타임·디자인 자산을 변경하지 않는다."
+  },
+  "results": {
+    "originalSha256": "2a8b9d1cb23da00779527e5ef1300cb8ee833617d9fdf7349a9f01adc5d34558",
+    "publicationApproval": "2026-12-11 KST 사용자가 운영 식별자·구성·사용량을 포함하는 이 문서의 KimEunYeol/reptilelink 공개 이슈·PR 게시를 명시 승인함.",
+    "manualReview": "360행 원문 검토. 비밀키·토큰·인증정보 패턴 탐지 0건. 문서에 나온 이메일은 기존 공개 문의 주소이며 운영 식별자·구성·사용량은 명시 승인 범위다. .local 상세 근거는 Git에 추가하지 않는다.",
+    "notRun": "현재 운영 로그인·DB·백업·복구·배포·브라우저 검증은 문서 게시 범위에서 실행하지 않았다.",
+    "checks": [
+      "npm run harness:check: passed",
+      "npm run verify -- --docs-only: passed; final record update is followed by a fresh verification",
+      "Original audit SHA-256 match; no private .local evidence added",
+      "Latest diff direct review; not independent approval"
+    ]
+  }
+}
